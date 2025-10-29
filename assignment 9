@@ -1,0 +1,211 @@
+
+class Restaurant:
+    def __init__(self, restaurant_name, cuisine_type):
+      self.restaurant_name = restaurant_name
+        self.cuisine_type = cuisine_type
+
+    def describe_restaurant(self):
+        print(f"{self.restaurant_name} serves {self.cuisine_type} cuisine.")
+
+    def open_restaurant(self):
+        print(f"{self.restaurant_name} is now open!")
+
+#  9-1
+restaurant = Restaurant("Pasta Palace", "Italian")
+print(restaurant.restaurant_name)
+print(restaurant.cuisine_type)
+restaurant.describe_restaurant()
+restaurant.open_restaurant()
+
+# 9-2
+restaurant1 = Restaurant("Sushi World", "Japanese")
+restaurant2 = Restaurant("Taco Town", "Mexican")
+restaurant3 = Restaurant("Burger Barn", "American")
+
+restaurant1.describe_restaurant()
+restaurant2.describe_restaurant()
+restaurant3.describe_restaurant()
+
+
+class User:
+    def __init__(self, first_name, last_name, age, email, location):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.age = age
+        self.email = email
+        self.location = location
+        self.login_attempts = 0
+
+    def describe_user(self):
+        print(f"Name: {self.first_name} {self.last_name}")
+        print(f"Age: {self.age}")
+        print(f"Email: {self.email}")
+        print(f"Location: {self.location}")
+
+    def greet_user(self):
+        print(f"Welcome back, {self.first_name}!")
+
+    def increment_login_attempts(self):
+        self.login_attempts += 1
+
+    def reset_login_attempts(self):
+        self.login_attempts = 0
+
+
+user1 = User("Alice", "Johnson", 30, "alice@example.com", "New York")
+user2 = User("Bob", "Smith", 25, "bob@example.com", "Chicago")
+
+user1.describe_user()
+user1.greet_user()
+
+# 9-5 test
+user1.increment_login_attempts()
+user1.increment_login_attempts()
+print("Login attempts:", user1.login_attempts)
+user1.reset_login_attempts()
+print("Login attempts after reset:", user1.login_attempts)
+
+class Restaurant:
+    def __init__(self, restaurant_name, cuisine_type):
+        self.restaurant_name = restaurant_name
+        self.cuisine_type = cuisine_type
+        self.number_served = 0
+
+    def describe_restaurant(self):
+        print(f"{self.restaurant_name} serves {self.cuisine_type} cuisine.")
+
+    def open_restaurant(self):
+        print(f"{self.restaurant_name} is now open!")
+
+    def set_number_served(self, number):
+        self.number_served = number
+
+    def increment_number_served(self, number):
+        self.number_served += number
+
+
+restaurant = Restaurant("Food Haven", "Fusion")
+print("Customers served:", restaurant.number_served)
+restaurant.number_served = 20
+print("Updated:", restaurant.number_served)
+restaurant.set_number_served(50)
+print("After set_number_served:", restaurant.number_served)
+restaurant.increment_number_served(25)
+print("After increment:", restaurant.number_served)
+
+class IceCreamStand(Restaurant):
+    def __init__(self, restaurant_name, cuisine_type="ice cream"):
+        super().__init__(restaurant_name, cuisine_type)
+        self.flavors = ["vanilla", "chocolate", "strawberry"]
+
+    def display_flavors(self):
+        print(f"{self.restaurant_name} offers these flavors:")
+        for flavor in self.flavors:
+            print("-", flavor)
+
+
+stand = IceCreamStand("Cool Cones")
+stand.display_flavors()
+
+class Privileges:
+    def __init__(self, privileges=None):
+        if privileges is None:
+            privileges = ["can add post", "can delete post", "can ban user"]
+        self.privileges = privileges
+
+    def show_privileges(self):
+        print("Privileges:")
+        for privilege in self.privileges:
+            print("-", privilege)
+
+
+class Admin(User):
+    def __init__(self, first_name, last_name, age, email, location):
+        super().__init__(first_name, last_name, age, email, location)
+        self.privileges = Privileges()
+
+
+admin1 = Admin("Charlie", "Adams", 40, "charlie@admin.com", "Boston")
+admin1.privileges.show_privileges()
+
+class Battery:
+    def __init__(self, battery_size=40):
+        self.battery_size = battery_size
+
+    def describe_battery(self):
+        print(f"This car has a {self.battery_size}-kWh battery.")
+
+    def get_range(self):
+        if self.battery_size == 40:
+            range = 150
+        elif self.battery_size == 65:
+            range = 225
+        print(f"This car can go about {range} miles on a full charge.")
+
+    def upgrade_battery(self):
+        if self.battery_size < 65:
+            self.battery_size = 65
+            print("Battery upgraded to 65 kWh.")
+        else:
+            print("Battery already upgraded.")
+
+
+class ElectricCar:
+    def __init__(self, make, model):
+        self.make = make
+        self.model = model
+        self.battery = Battery()
+
+    def describe_car(self):
+        print(f"{self.make} {self.model}")
+
+
+my_car = ElectricCar("Tesla", "Model 3")
+my_car.battery.get_range()
+my_car.battery.upgrade_battery()
+my_car.battery.get_range()
+
+from restaurant import Restaurant
+
+my_restaurant = Restaurant("The Python Diner", "American")
+my_restaurant.describe_restaurant()
+and similarly for User, Admin, and Privileges modules.
+
+# 9-13
+
+class Die:
+    def __init__(self, sides=6):
+        self.sides = sides
+
+    def roll_die(self):
+        print(random.randint(1, self.sides))
+
+six_sided = Die()
+ten_sided = Die(10)
+twenty_sided = Die(20)
+
+for i in range(10):
+    six_sided.roll_die()
+
+for i in range(10):
+    ten_sided.roll_die()
+
+for i in range(10):
+    twenty_sided.roll_die()
+
+# 9-14
+items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'A', 'B', 'C', 'D', 'E']
+winning_ticket = random.sample(items, 4)
+print("Winning ticket:", winning_ticket)
+
+# 9-15
+my_ticket = ['A', 7, 4, 'E']
+attempts = 0
+
+while True:
+    attempts += 1
+    drawn = random.sample(items, 4)
+    if set(drawn) == set(my_ticket):
+        break
+
+print(f"It took {attempts} attempts to win!")
